@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: http: data: blob:; media-src 'self' https: http: blob:; connect-src 'self' https: http: blob:; style-src 'self' 'unsafe-inline';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XtreamDesk IPTV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">X</div><div><b>XtreamDesk</b><small>IPTV PLAYER</small></div></div>
+      <div class="top-actions"><span id="connectionState" class="state">Bağlı değil</span><button id="logoutBtn" class="ghost hidden">Çıkış yap</button></div>
+    </header>
+
+    <main id="loginView" class="login-view">
+      <section class="login-card">
+        <div class="eyebrow">HOŞ GELDİN</div>
+        <h1>Televizyon keyfi,<br><em>tek ekranda.</em></h1>
+        <p>Yetkili IPTV servis sağlayıcınızın Xtream Codes bilgileriyle bağlanın.</p>
+        <form id="loginForm">
+          <label>Sunucu URL'si<input id="server" placeholder="http://sunucu-adresi:8080" required autocomplete="url"></label>
+          <div class="two-col">
+            <label>Kullanıcı adı<input id="username" placeholder="Kullanıcı adınız" required autocomplete="username"></label>
+            <label>Şifre<input id="password" type="password" placeholder="Şifreniz" required autocomplete="current-password"></label>
+          </div>
+          <button class="primary" type="submit" id="loginBtn">Bağlan <span>→</span></button>
+          <div id="loginError" class="error"></div>
+        </form>
+        <div class="privacy-note">Bilgileriniz bu uygulamada yerel olarak kullanılır. Yalnızca erişim hakkınız olan yayınları izleyin.</div>
+      </section>
+      <div class="login-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="art-copy"><span>YOUR SCREEN.</span><strong>YOUR<br>ENTERTAINMENT.</strong><small>LIVE · MOVIES · SERIES</small></div></div>
+    </main>
+
+    <main id="playerView" class="player-view hidden">
+      <aside class="sidebar">
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-section="live">◉ <span>Canlı TV</span></button>
+          <button class="nav-tab" data-section="vod">▣ <span>Filmler</span></button>
+          <button class="nav-tab" data-section="series">▤ <span>Diziler</span></button>
+          <button class="nav-tab" data-section="favorites">☆ <span>Favoriler</span></button>
+        </div>
+        <div class="list-heading"><span>KANALLAR / İÇERİK</span><span id="itemCount">0</span></div>
+        <input id="searchInput" class="search" placeholder="Ara..." />
+        <div id="categoryBar" class="category-bar"></div>
+        <div id="contentList" class="content-list"></div>
+      </aside>
+      <section class="main-stage">
+        <div class="video-wrap" id="videoWrap">
+          <video id="video" controls playsinline></video>
+          <div id="videoEmpty" class="video-empty"><div class="play-symbol">▶</div><h2>İzlemeye hazır</h2><p>Sol taraftan bir kanal veya içerik seç.</p></div>
+          <div id="videoTitle" class="video-title"></div>
+        </div>
+        <div class="stage-footer">
+          <div><span class="live-dot"></span><b id="nowTitle">Bir yayın seçin</b><small id="nowSubtitle">XtreamDesk oynatıcı</small></div>
+          <div class="footer-hint">Tam ekran için video kontrollerini kullanın</div>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast"></div>
+  </div>
+  <script src="dist/renderer.bundle.js"></script>
+</body>
+</html>
